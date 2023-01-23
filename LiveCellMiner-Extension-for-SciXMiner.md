@@ -1,10 +1,8 @@
-# General Info
-
 [![DOI](https://zenodo.org/badge/269630703.svg)](https://zenodo.org/badge/latestdoi/269630703)
 
 This repository contains the SciXMiner extension LiveCellMiner that is targeted to provide tools for a qualitative and quantitaitve analysis of cells undergoing mitosis. On the basis of time series of 2D microscopy images with a nuclear marker, cells are detected, tracked and analyzed. For valid division cycles, image patches of each frame are extracted and segmented to obtain quantitative features for each time point. Cells can then be temporally aligned using a set of manual and automatic tools, and various possibilities to visualize the data allow comparisons between different treatments.
 
-## Citation
+**Citation**
 If you find this work useful, please make sure to cite the following [paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0270923): 
 
     @article{moreno2022livecellminer,
@@ -18,9 +16,7 @@ If you find this work useful, please make sure to cite the following [paper](htt
              publisher={Public Library of Science San Francisco, CA USA}
              }
 
-# Documentation
-
-## Prerequisites
+# Prerequisites
 
 The *LiveCellMiner* toolbox is an extension of the MATLAB toolbox SciXMiner [1] and assumes SciXMiner is properly installed on your system (see [1] for installation instructions). Moreover, *LiveCellMiner* uses the third party tools XPIWIT [2] and Cellpose [3] that also have to be installed prior to using the software. For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. For cellpose, please refer to the installation instructions found in the [official repository](https://github.com/MouseLand/cellpose). We tested it with the latest pytorch-based release (v1.0) and created a dedicated cellpose environment as described on the Cellpose website.
 
@@ -28,7 +24,7 @@ After having installed these requirements, download the *LiveCellMiner* toolbox 
 
 To be able to use the external tools XPIWIT and Cellpose from within the toolbox (required to import new projects), SciXMiner has to be provided with the paths to the third party software that should be used for processing. The paths can be set using the menu entry *LiveCellMiner -> Import -> Set External Dependencies*. In particular, these are the path to the executable of *XPIWIT* (e.g., *D:/XPIWIT/Bin/*) and the path to the Cellpose environment (e.g, *C:/Environments/cellpose/python.exe*). Make sure to install a pytorch version that supports GPU processing as described in the [official cellpose repository](https://github.com/MouseLand/cellpose), if you have a CUDA-capable GPU installed as this can tremendously decrease processing times.
 
-## Example Data
+# Example Data
 Once you've successfully installed SciXMiner as well as the LiveCellMiner extension, you can already have a look at the [example data](https://rwth-aachen.sciebo.de/s/dAqOzXHwp6856YS). Download the archive to your computer and extract its contents. You can now load the project file (`*.prjz` file in the root folder of the archive). The data set has already been synchronized and you can directly jump to the analysis functionality of LiveCellMiner as described in the *Data Selection and LiveCellMiner Settings* below. This example contains the data from *Figure 4 (last column)* and a good exercise to get started would be trying to recreate the plots of the figure as described in the following steps:
 
 - Navigate to the time series selection using the dropdown menu the main window of SciXMiner by selecting the entry *Time series: General options*.
@@ -45,7 +41,7 @@ Note that rows C - G contain additional features that have to be precomputed fir
 
 The example data set also contains the raw image snippets and their segmentation of all extracted cells, so you can also have a look at the current synchronization results using the manual synchronization gui that can be started using *LiveCellMiner -> Show -> Synchronization GUI*.
 
-## Importing New Projects
+# Importing New Projects
 
 The first required step is to extract the cell trajectories of single mitotic cells from the raw images. There are three steps involved in this process: 
 1. detecting potential cell centroids in all frames separately [2], 
@@ -64,10 +60,10 @@ The import of a single folder as well as a batch job that processes all subfolde
 - The pre-segmentation based on the external tool Cellpose, the writing of separate image snippets and potential image file selection filters can be enabled/disabled in the settings dialog that opens upon calling the script `callback_livecellminer_batch_processing.m`.
 
 
-### Fusion of Projects
+# Fusion of Projects
 Projects are at first created for each experiment and position individually. To be able to analyze the data in a single project, e.g., to compare different positions, microscopes or experiments, the individual projects need to be fused. The fusion can initiated with the command *LiveCellMiner -> Import -> Fuse Experiments*. Again, you have the option to select at which level you want to perform the fusion (microscope, experiment, position). The fused project will be located in the root folder you selected and is indicated by the suffix `*_FusedProjects.prjz`.
 
-## Cell Trajectory Synchronization
+# Cell Trajectory Synchronization
 Due to the different durations of pro-, prometa- and metaphase, the *LiveCellMiner* toolbox provides different ways of synchronizing the individual trajectories. All functions related to the data synchronization are summarized in the menu entry *LiveCellMiner -> Align*. The following enumeration describes the individual menu items and their functionality:
 
 - *LiveCellMiner -> Import -> Preload Image Snippets and CNN Features*: Call this function if you want to load all image patches and the associated CNN features at once in the beginning. The images are then hold in memory and are accessible faster. This is useful for manual annotations, to fluently switch between different cells. Moreover, it's required for the learning-based synchronization methods, as the decisions are made based on the pre-computed CNN features (see next point).
@@ -99,7 +95,7 @@ Due to the different durations of pro-, prometa- and metaphase, the *LiveCellMin
 
 ![alt text](Documentation/Screenshots/ManualAnnotationGUI.png "Manual Annotation GUI. Stages are color-coded into interphase (green), pro, prometa, meta and early anaphase (magenta), late ana, telo, interphase (cyan) and invalid trajectories (red).")
 
-## Data Selection and LiveCellMiner Settings
+# Data Selection and LiveCellMiner Settings
 
 An important aspect to analyze a particular subset of the data is data selection. This can be accomplished using the standard SciXMiner data selection procedures and most useful in this aspect is the class-based selection using *Edit -> Select -> Data points using classes ...* This opens up the dialog depicted in the following screenshot:
 
@@ -163,7 +159,7 @@ The output variable *Selection of output variable* controls how the data are spl
 
 
 
-## Visualizations
+# Visualizations
 In addition to the standard visualization possibilities available in SciXMiner, all visualizations specific for the *LiveCellMiner* toolbox are summarized in the menu entry *LiveCellMiner -> Show*. The visualizations include:
 
 - *Heatmaps*: Show heatmaps of the selected time series. Separate Documentation/Screenshots are created for each of the time series and subplots are created according to the selected output variable and the optional *Summarize experiments* setting that can be adjusted in the *Time series: General options* and *LiveCellMiner* dialogs, respectively.
@@ -196,7 +192,7 @@ The selected data points used for visualization can be grouped in different ways
 
 The depicted plots were generated with the setting *Align plots?* in the *LiveCellMiner* settings dialog enabled, i.e., the identified synchronization time points are used for spatial alignment (default). Disabling this flag displays the unaligned time series. The edit field *Aligned Length* in the *LiveCellMiner* settings dialog specifies the number of frames to use for the aligned heat maps and line plots (default value: 120), and the values *IP Transition* and *MA Transition* indicate at which frame the respective transitions identified during the manual/auto synchronization should be placed (default values: 30 and 60 respectively, if you expect very long IP -> MA durations, increase the total number of aligned frames and increase the *MA Transition* variable). 
 
-## Data Processing
+# Data Processing
 The *LiveCellMiner* toolbox also includes a few additional algorithms for postprocessing the time series and to extract single features from the time series. The following functions are currently available:
 
 - *Compute 2nd Channel Features*: If a project has an additional second channel and if this information was extracted during the import of the project, additional features can be computed on this channel. The segmentation is initialized with the nucleus segmentation of the first channel and can be modified using morphological operators dilation and erosion. The parameter dialog allows to specify the mode (extension, shrinking and toroidal), the structuring element to use (see *strel* definition of MATLAB) and the radius of the structuring element. *Extension* dilates the nucleus segmentation, *Shrinking* performs an erosion of the nucleus segmentation and *Toroidal* dilates the nucleus segmentation and then subtracts the original segmentation to have a toroidal region surrounding the initial segmentation. All morphological operations are based on the selected structuring element. The additional time series are added to the time series overview and can be visualized/analyzed in the same way as all other time series. It is also possible to extract multiple 2nd channel time series with different structuring elements. Currently, the features mean intensity, max intensity, intensity standard deviation and the mean intensity ratios between first and second channel are computed. If additional features should be added, you can implement them in the file `callback_livecellminer_extract_second_channel_features.m`.
@@ -244,7 +240,7 @@ Always make sure that you use consistent OligoIDs. Any spelling or case error wi
 
 - *Smooth Selected Time Series*: Smooths the selected time series with the method selected in the *LiveCellMiner* settings dialog. See documentation of the MATLAB function *smooth* for details on the available methods. Moreover, the size of the smoothing window can be adjusted in the edit field *Smoothing Window* located in the *LiveCellMiner* settings dialog.
 
-## Statistical Analysis
+# Statistical Analysis
 *LiveCellMiner* allows to apply several statistical tests to selected single features and time series. Note that there is no checking performed if a statistical test is reasonable to be applied for the selected set of features, *i.e.*, familarize yourself with the methodology and make sure to select the appropriate statistical test for your application.
 
 The following functions are included:
@@ -257,7 +253,7 @@ The following functions are included:
 
 Note that all above-mentioned statistical tests make use of the general *SciXMiner* selection, *i.e.*, you can use the *Edit -> Select -> Data Points using Classes ...* menu entry to perform the desired selection of cells to be used for the statistical analysis. Moreover, make sure to specify the correct output variable (dropdown menu entitled *Selection of output variable* that you can find in the *Single features* and *Time series: General options* dialog). 
 
-## References:
+# References
 0. Moreno-Andrés, D., Bhattacharyya, A., Scheufen, A., & Stegmaier, J. (2022). LiveCellMiner: A New Tool to Analyze Mitotic Progression. PLOS ONE, 17(7), e0270923.
 
 1. Mikut, R., Bartschat, A., Doneit, W., Ordiano, J. Á. G., Schott, B., Stegmaier, J., ... & Reischl, M. (2017). The MATLAB Toolbox SciXMiner: User's Manual and Programmer's Guide. arXiv preprint arXiv:1704.03298.
