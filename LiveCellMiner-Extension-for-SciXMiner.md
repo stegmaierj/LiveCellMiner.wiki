@@ -1,4 +1,24 @@
+# General Info
+
 [![DOI](https://zenodo.org/badge/269630703.svg)](https://zenodo.org/badge/latestdoi/269630703)
+
+This repository contains the SciXMiner extension LiveCellMiner that is targeted to provide tools for a qualitative and quantitaitve analysis of cells undergoing mitosis. On the basis of time series of 2D microscopy images with a nuclear marker, cells are detected, tracked and analyzed. For valid division cycles, image patches of each frame are extracted and segmented to obtain quantitative features for each time point. Cells can then be temporally aligned using a set of manual and automatic tools, and various possibilities to visualize the data allow comparisons between different treatments.
+
+## Citation
+If you find this work useful, please make sure to cite the following [paper](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0270923): 
+
+    @article{moreno2022livecellminer,
+             title={LiveCellMiner: A New Tool to Analyze Mitotic Progression},
+             author={Moreno-Andr{\'e}s, D. and Bhattacharyya, A. and Scheufen, A. and Stegmaier, J.},
+             journal={PLOS ONE},
+             volume={17},
+             number={7},
+             pages={e0270923},
+             year={2022},
+             publisher={Public Library of Science San Francisco, CA USA}
+             }
+
+# Documentation
 
 ## Prerequisites
 
@@ -44,7 +64,7 @@ The import of a single folder as well as a batch job that processes all subfolde
 - The pre-segmentation based on the external tool Cellpose, the writing of separate image snippets and potential image file selection filters can be enabled/disabled in the settings dialog that opens upon calling the script `callback_livecellminer_batch_processing.m`.
 
 
-## Fusion of Projects
+### Fusion of Projects
 Projects are at first created for each experiment and position individually. To be able to analyze the data in a single project, e.g., to compare different positions, microscopes or experiments, the individual projects need to be fused. The fusion can initiated with the command *LiveCellMiner -> Import -> Fuse Experiments*. Again, you have the option to select at which level you want to perform the fusion (microscope, experiment, position). The fused project will be located in the root folder you selected and is indicated by the suffix `*_FusedProjects.prjz`.
 
 ## Cell Trajectory Synchronization
@@ -224,7 +244,7 @@ Always make sure that you use consistent OligoIDs. Any spelling or case error wi
 
 - *Smooth Selected Time Series*: Smooths the selected time series with the method selected in the *LiveCellMiner* settings dialog. See documentation of the MATLAB function *smooth* for details on the available methods. Moreover, the size of the smoothing window can be adjusted in the edit field *Smoothing Window* located in the *LiveCellMiner* settings dialog.
 
-# Statistical Analysis
+## Statistical Analysis
 *LiveCellMiner* allows to apply several statistical tests to selected single features and time series. Note that there is no checking performed if a statistical test is reasonable to be applied for the selected set of features, *i.e.*, familarize yourself with the methodology and make sure to select the appropriate statistical test for your application.
 
 The following functions are included:
