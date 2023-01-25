@@ -95,17 +95,17 @@ Due to the different durations of pro-, prometa- and metaphase, the *LiveCellMin
  
 - *LiveCellMiner -> Align -> Update LSTM Classifier:* Function to update or train new LSTM classifiers used for rejecting incorrect tracks and to perform the automatic synchronization. The script requires a training database containing manually synchronized cells as described in the previous point. The initial popup dialog asks for such a training database (`*.cdd` file) and upon providing a suitable one, the classifier and regression LSTMs are then retrained on the selected data. The software will always ask for a name of the classifier when (re-)training and when being applied to the image data. So make sure to store separate classifiers, e.g., for different magnifications or microscope settings. Hint: to only annotate a selected set of cells, you can preselect the desired cells using *Edit -> Select -> Data points using classes...*.
 
-![alt text](https://github.com/stegmaierj/LiveCellMiner/blob/master/Documentation/Screenshots/ManualAnnotationGUI.png "Manual Annotation GUI. Stages are color-coded into interphase (green), pro, prometa, meta and early anaphase (magenta), late ana, telo, interphase (cyan) and invalid trajectories (red).")
+![alt text](https://github.com/stegmaierj/LiveCellMiner/blob/master/Documentation/Screenshots/ManualAnnotationGUI.jpg "Manual Annotation GUI. Stages are color-coded into interphase (green), pro, prometa, meta and early anaphase (magenta), late ana, telo, interphase (cyan) and invalid trajectories (red).")
 
 # Data Selection and LiveCellMiner Settings
 
 An important aspect to analyze a particular subset of the data is data selection. This can be accomplished using the standard SciXMiner data selection procedures and most useful in this aspect is the class-based selection using *Edit -> Select -> Data points using classes ...* This opens up the dialog depicted in the following screenshot:
 
-![Data selection dialog](https://github.com/stegmaierj/LiveCellMiner/tree/master/Documentation/Screenshots/Dataselection.png "Data selection dialog that allows to select cells based on their output variable (assiciation to microscope, experiment, position, oligoID).")
+![Data selection dialog](https://github.com/stegmaierj/LiveCellMiner/tree/master/Documentation/Screenshots/Dataselection.jpg "Data selection dialog that allows to select cells based on their output variable (assiciation to microscope, experiment, position, oligoID).")
 
 Use these listboxes to select the subset of the data that you want to analyze in more detail. For instance, select experiments that were acquired with a particular microscope, a subset of OligoIDs, a specific experiment or individual plates. Also any combinations of these output variables can be used. It is also possible to manually add additional output variables using the standard procedure for SciXMiner using the variables `code_alle`, `zgf_y_bez` and `bez_code` (see official documentation [1]). After selection, the selected cell indices are summarized in the selection variable `ind_auswahl` and subsequent visualizations or manual corrections are only performed on the selected cells. Note that additional features are automatically computed for all cells to avoid missing feature values. The SciXMiner project overview shows the current selection as depicted in the following screenshot:
 
-![SciXMiner Project Overview](https://github.com/stegmaierj/LiveCellMiner/blob/master/Documentation/Screenshots/SciXMinerProjectOverview.png "The current data selection is summarized in the project overview dialog.")
+![SciXMiner Project Overview](https://github.com/stegmaierj/LiveCellMiner/blob/master/Documentation/Screenshots/SciXMinerProjectOverview.jpg "The current data selection is summarized in the project overview dialog.")
 
 As SciXMiner is a general purpose data mining tool, the specifiers depicted in this overview might appear cryptic to some non-data scientists. The following bullet points explain the individual depicted values:
 - *Time series* are time resolved features extracted for each cell. For instance, measuring the mean intensity over all tracked frames would be a time series. The number *29* specifies the number of available time series and below, the number of selected time series is depicted. The number of available measurements is reflected by *90 sample points*, i.e., for each time series feature, there are *90* measurements available.
@@ -118,13 +118,13 @@ As SciXMiner is a general purpose data mining tool, the specifiers depicted in t
 
 In addition to selecting data points (i.e., cells), it is possible to select which of the feature time series should be visualized. This can be performed in the dialog *Time series: General options*:
 
-![SciXMiner Time Series Overview](https://github.com/stegmaierj/LiveCellMiner/blob/master/Documentation/Screenshots/SciXMinerTimeSeries.png "The overview of the available time series, the selected time window.")
+![SciXMiner Time Series Overview](https://github.com/stegmaierj/LiveCellMiner/blob/master/Documentation/Screenshots/SciXMinerTimeSeries.jpg "The overview of the available time series, the selected time window.")
 
 The listbox enumerates all available time series allows to select a time series for visualization, analysis or to compute additional features. It is also possible to select multiple time series by pressing the CTRL key while selecting. Each time series is then visualized separately.
 
 The output variable *Selection of output variable* controls how the data are split for the visualization and uses the same classes as for the class-based data point selection, e.g., to group data points according to the same microscope, experiment, cell Id or oligoID. For instance, if *All* is selected, all cells are plotted in a single plot. If *Experiment* is selected, all cells corresponding to a single experiment are plotted in the same plot, with subplots for each of the experiments. Also useful is e.g., *OligoID* that allows to summarize the results of the same treatment. These selections affect all available visualizations. The two edit fields *Time series segment from* can be used to constrain the time window, e.g., to only focus on the first 40 time points for the manual synchronization. If you want to visualize the entire time series again, hit the *Complete time series* button.
 
-![LiveCellMiner Parameters](https://github.com/stegmaierj/LiveCellMiner/blob/master/Documentation/Screenshots/LiveCellMinerDialog.png "The overview of the parameters used by the LiveCellMiner toolbox.")
+![LiveCellMiner Parameters](https://github.com/stegmaierj/LiveCellMiner/blob/master/Documentation/Screenshots/LiveCellMinerDialog.jpg "The overview of the parameters used by the LiveCellMiner toolbox.")
 
 - *Summary Output Variable*: Allows to specify which output variable should be used for grouping. This can be useful to summarize repeats of the same experiment but not the oligos of all experiments. Use *LiveCellMiner -> Process -> Add Repeats Output Variable* to specify the related repeats.
 - *Recovery Measure Mode*: See documentation of the menu entry *LiveCellMiner -> Process -> Compute Rel. Recovery Time Series*.
