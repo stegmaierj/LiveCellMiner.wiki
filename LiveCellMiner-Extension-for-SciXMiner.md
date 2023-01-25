@@ -147,11 +147,17 @@ The output variable *Selection of output variable* controls how the data are spl
 
 - *Rel. Regression Time Range*: Range of frames relative to the synchronization time point that will be used for computing regression-based single features to be visualized as box plots. E.g., 1-5 would indicate to use frames 1-5 after the mitotic event for computing the slope of the regression line. 
 
+- *Temporal Resolution (min)*: The time interval in minutes between two frames. Used for properly converting number of frames into time in minutes.
+
 - *Multiple Comparison*: Selects the correction mode used for multiple comparison testing.
+
+- *Color Map*: Allows to select which colormap is used for plotting of line plots and heatmaps. In addition to some basic MATLAB color maps it is also possible to define custom colormaps. Custom colormaps are located in the folder `toolbox/luts/` and are simple MATLAB scripts that return a list of colors based on a requested number of colors. If you want to define your own colormaps just copy one of the template files, change the base colors to your needs and change the function name to the new name of the color map. After restarting SciXMiner, the new colormap should appear in the dropdown menu. If the number of requested colors (e.g., the number of lines in a plot) is lower than the number of base colors, the script directly returns a set of maximally distant base colors. Otherwise, linear interpolation between the base colors is performed.
 
 - *Summarize Experiments?*: If enabled, the oligos of different experiments will be summarized.
 
 - *Align Plots?*: If enabled, the synchronization time points will be used for visualization. Otherwise, the original unaligned time series will be used.
+
+- *Time in Minutes?*: If enabled, the line plots and heat map visualizations use time in minutes as the unit. If disabled, the frame numbers are visualized.
 
 - *Relative Frame Numbers?*: If enabled, frame numbers in all plots are displayed relative to the IP and MA transition points. The transition points are labeld with 0 and frames before/after the transitions are negative/positive values that indicate the number of frames before/after teh event. If disabled, absolute frame numbers will be used.
 
