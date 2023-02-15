@@ -8,3 +8,19 @@ Two [colorblind](https://stackoverflow.com/questions/57153428/r-plot-color-combi
 
 ## Single features
 Deleting single features can be done by selecting “Single Features” from the dropdown and then calling from the menu “Edit -> Delete -> Selected Single Features”.
+
+## LiveCellMiner -> Align -> Randomly Select Cells
+After using the randomly selected cells to manual correct in the GUI, select again all data points before training the classifier (?).
+
+## LiveCellMiner -> Show -> Synchronization GUI
+Difference between red and blue highlighted cells. What is the outcome for the classifier?
+
+## Add GeneSymbol Output Variable
+Is it possible to add a new output variable containing the Gene to which the different oligos are targeted? This would make it easier to group distinct oligos in some experiments without generating a new text file.
+```
+Position   OligoID GeneSymbol
+0001	Oligo1	GeneA
+0002	Oligo2	GeneA
+0003	Oligo3	GeneA
+```
+
