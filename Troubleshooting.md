@@ -16,7 +16,7 @@ After using the randomly selected cells to manual correct in the GUI, select aga
 Difference between red and blue highlighted cells. What is the outcome for the classifier?
 
 ## Add GeneSymbol Output Variable
-Is it possible to add a new output variable containing the Gene to which the different oligos are targeted? This would make it easier to group distinct oligos in some experiments without generating a new text file.
+Is it possible to add a new output variable containing the Genesymbol to which the different oligos are targeted? This would make it easier to group distinct oligos in some experiments under the same Genesymbol without generating a new text file.
 ```
 Position   OligoID GeneSymbol
 0001	Oligo1	GeneA
