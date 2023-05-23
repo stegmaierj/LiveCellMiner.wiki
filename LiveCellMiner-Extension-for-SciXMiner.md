@@ -204,13 +204,11 @@ The *LiveCellMiner* toolbox also includes a few additional algorithms for postpr
 
 - *Compute Additional Single Features*: Combines multiple frames of selected features to single features that can be analyzed using the boxplot and histogram visualizations. Currently, the following single features are included: *IPToMALength_Frames* (number of frames between the interphase-prophase and the metaphase-anaphase transition), *IPToMALength_Minutes* (same as before but scaled with the time step in minutes), *InterphaseMeanIntensity* (average intensity of each cell measured in the interphase frames), *AccumulatedOrientationDiffPMA* (sum of orientation angle changes between the start of the prophase and the time point before the chromatin masses separate).
 
-- *Compute Stage-Dependent Mean Features*: ...
+- *Compute Stage-Dependent Mean Features*: Computes three new single features that reflect the arithmetic mean feature value of the phases before IP, between IP - MA and after MA.
 
 - *Compute Linear Regression Slope*: Uses a specified time window and the currently selected time series to compute a linear regression on the feature values of the selected frames for each of the cells. The slope of the regression curve is stored as a single feature for each of the cells. This can be used, e.g., to estimate the initial recovery rate of time series features right after the division. The time window of interest can be selected in the *LiveCellMiner* settings dialog and is named *Rel. Regression Time Range* and the values are relative with respect to the division event, i.e., selecting a range of 1 - 5 would select the five frames after the division.
 
-- *Compute Interphase Recovery Feature*: ...
-
-- *Compute Rel. Recovery Time Series*: This function computes a new time series based on the currently selcted time series. The average value of the interphasic frames is identified and different options to compute the recovery time series can be selected in the *LiveCellMiner* settings dialog (*Recovery Measure Mode*). The available options are: 
+- *Compute Interphase Recovery Feature*: This function computes a new time series based on the currently selected time series. The average value of the interphasic frames is identified and different options to compute the recovery time series can be selected in the *LiveCellMiner* settings dialog (*Recovery Measure Mode*). The available options are: 
     1. Current vs. Target Ratio: Ratio of the current value and the average value of the interphase. Larger than 1 if the current value is higher than the target value and less than 1 if the current value is smaller than the target value.
     2. Always Increasing Ratio: similar as (1) but always <= 1, i.e., it is ensured that the larger value is always put in the denominator.
     3. Signed Percentage Deviation: the signed percentage deviation of the current value with respect to the interphase average value.
