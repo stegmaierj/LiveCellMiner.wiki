@@ -251,6 +251,8 @@ Always make sure that you use consistent OligoIDs. Any spelling or case error wi
 
 - *Select Data Points using Feature Range*: can be used to select data points based on a value range of a single feature. This can, for instance, be useful to select only cells for comparison that exhibit comparable mean intensities during the interphase.
 
+- *Select Single Daughter (Odd/Even/Random)*: Creates a subset of the current selection that contains only one daughter of each daughter pair. Selection strategies can be according to odd (1,3,5, ...), even (2,4,6, ...) or random (1,3,4,7, ...).
+
 - *Perform Feature Normalization*: Normalizes the selected time series by dividing each frame's value by the value after the cell division, such that the first late ana time point is assigned the value 1 and all other positions' values are relative to this time point.
 
 - *Smooth Selected Time Series*: Smooths the selected time series with the method selected in the *LiveCellMiner* settings dialog. See documentation of the MATLAB function *smooth* for details on the available methods. Moreover, the size of the smoothing window can be adjusted in the edit field *Smoothing Window* located in the *LiveCellMiner* settings dialog.
