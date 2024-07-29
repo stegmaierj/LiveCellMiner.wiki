@@ -8,4 +8,7 @@ Two [colorblind](https://stackoverflow.com/questions/57153428/r-plot-color-combi
 ## Single features
 Distinct single features can be deleted by selecting it from “Single Features” dropdown and then calling from the menu “Edit -> Delete -> Selected Single Features”.
 
+## Application-Specific Extension Not Found
+In case you installed SciXMiner properly but do not see the LiveCellMiner toolbox appearing in the application-specific extensions, please double-check if you properly copied the sources to the right folder. More specifically: copy the contents of `https://github.com/stegmaierj/LiveCellMiner/Source` to your local SciXMiner folder in the upfolder `/Path/to/my/SciXMiner/application_specials/livecellminer/` . They should not be placed in a subfolder therein, but directly in the `livecellminer` folder. After ensuring this, restart SciXMiner and the toolbox should be available from the GUI.
+
 
