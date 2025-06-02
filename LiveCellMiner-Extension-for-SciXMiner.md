@@ -20,10 +20,12 @@ If you find this work useful, please make sure to cite the following [paper](htt
 
 The _LiveCellMiner_ toolbox is an extension of the MATLAB toolbox SciXMiner [1] and assumes SciXMiner is properly installed on your system (see [1] for installation instructions). Moreover, _LiveCellMiner_ uses the third party tools XPIWIT [2], Cellpose [3] and Ultrack [7] that also have to be installed prior to using the software.
 
-<details>
-<summary>XPIWIT installation</summary>
+## XPIWIT installation
 For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. Remember where you save XPIWIT, as you later on need to point LiveCellMiner to this directory to make sure it can access the XPIWIT files. On Unix systems, make sure that the executables `XPIWIT` and `XPIWIT.sh` have execution permissions.
-</details>
+
+## Cellpose installation
+
+bla bla
 
 
 
