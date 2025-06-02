@@ -18,11 +18,32 @@ If you find this work useful, please make sure to cite the following [paper](htt
 
 # Prerequisites
 
-The *LiveCellMiner* toolbox is an extension of the MATLAB toolbox SciXMiner [1] and assumes SciXMiner is properly installed on your system (see [1] for installation instructions). Moreover, *LiveCellMiner* uses the third party tools XPIWIT [2] and Cellpose [3] that also have to be installed prior to using the software. For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. For cellpose, please refer to the installation instructions found in the [official repository](https://github.com/MouseLand/cellpose). We tested it with the latest pytorch-based release (v1.0) and created a dedicated cellpose environment as described on the Cellpose website.
+The *LiveCellMiner* toolbox is an extension of the MATLAB toolbox SciXMiner [1] and assumes SciXMiner is properly installed on your system (see [1] for installation instructions). Moreover, *LiveCellMiner* uses the third party tools XPIWIT [2] and Ultrack [3] that also have to be installed prior to using the software. For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. 
+
+
+
+To install an environment for Ultrack (Bragantini et al., 2024, https://github.com/royerlab/ultrack), we recommend installing Miniconda. Extensive installation instructions are provided in the respective readme files of the original repositories. Here, we provide a short summary of the commands we used to setup the minimal working installation.
+
+<details>
+<summary>Ultrack installation commands</summary>
+
+```
+conda create -n ultrack python=3.11 higra gurobi pytorch pyqt -c pytorch -c gurobi -c conda-forge
+
+conda activate ultrack
+
+pip install ultrack
+```
+
+Also make sure to install gurobi ILP solver as explained in the original [repository](https://github.com/royerlab/ultrack#install-gurobi-using-conda).
+</details>
 
 After having installed these requirements, download the *LiveCellMiner* toolbox and copy it into the *application_specials* folder of SciXMiner. Start SciXMiner using the command `scixminer` and enable the toolbox using *Extras -> Choose application-specific extension packages...* . Restart SciXMiner and you should see a new menu entry called *LiveCellMiner*.
 
-To be able to use the external tools XPIWIT and Cellpose from within the toolbox (required to import new projects), SciXMiner has to be provided with the paths to the third party software that should be used for processing. The paths can be set using the menu entry *LiveCellMiner -> Import -> Set External Dependencies*. In particular, these are the path to the executable of *XPIWIT* (e.g., *D:/XPIWIT/Bin/*) and the path to the Cellpose environment (e.g, *C:/Environments/cellpose/python.exe*). Make sure to install a pytorch version that supports GPU processing as described in the [official cellpose repository](https://github.com/MouseLand/cellpose), if you have a CUDA-capable GPU installed as this can tremendously decrease processing times.
+To be able to use the external tools XPIWIT, Cellpose and Ultrack from within the toolbox (required to import new projects), SciXMiner has to be provided with the paths to the third party software that should be used for processing. The paths can be set using the menu entry *LiveCellMiner -> Import -> Set External Dependencies*. In particular, these are the path to the executable of *XPIWIT* (e.g., *D:/XPIWIT/Bin/*), the path to the Cellpose environment (e.g, *C:/Environments/cellpose/python.exe*). Make sure to install a pytorch version that supports GPU processing as described in the [official cellpose repository](https://github.com/MouseLand/cellpose), if you have a CUDA-capable GPU installed as this can tremendously decrease processing times.
+
+
+
 
 # Example Data
 Once you've successfully installed SciXMiner as well as the LiveCellMiner extension, you can already have a look at the [example data](https://rwthaachende-my.sharepoint.com/personal/johannes_stegmaier_rwth-aachen_de/_layouts/15/guestaccess.aspx?share=EbdjbD2-kkBEuq4zBqPJF20BPmRPrNGTQyPMr4Px6tSvGw&e=VfXgjy). Download the archive to your computer and extract its contents. You can now load the project file (`*.prjz` file in the root folder of the archive). The data set has already been synchronized and you can directly jump to the analysis functionality of LiveCellMiner as described in the *Data Selection and LiveCellMiner Settings* below. This example contains the data from *Figure 4 (last column)* and a good exercise to get started would be trying to recreate the plots of the figure as described in the following steps:
