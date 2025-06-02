@@ -26,6 +26,13 @@ For installing XPIWIT, you can simply download the precompiled binaries for your
 </details>
 
 <details>
+<summary>Cellpose installation</summary>
+
+
+
+</details>
+
+<details>
 <summary>Ultrack installation commands</summary>
 
 To install an environment for Ultrack (Bragantini et al., 2024, https://github.com/royerlab/ultrack), we recommend installing Miniconda. Extensive installation instructions are provided in the respective readme files of the original repositories. Here, we provide a short summary of the commands we used to setup the minimal working installation.
