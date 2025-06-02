@@ -33,7 +33,7 @@ To use Cellpose in LiveCellMiner, we make use of the MATLAB implementation provi
 </details>
 
 <details>
-<summary>Ultrack installation commands</summary>
+<summary>Ultrack installation</summary>
 
 To install an environment for Ultrack (Bragantini et al., 2024, https://github.com/royerlab/ultrack), we recommend installing Miniconda. Extensive installation instructions are provided in the respective readme files of the original repositories. Here, we provide a short summary of the commands we used to setup the minimal working installation.
 
@@ -48,10 +48,14 @@ pip install ultrack
 Also make sure to install gurobi ILP solver as explained in the original [repository](https://github.com/royerlab/ultrack#install-gurobi-using-conda).
 </details>
 
-After having installed these requirements, download the *LiveCellMiner* toolbox and copy it into the *application_specials* folder of SciXMiner. Start SciXMiner using the command `scixminer` and enable the toolbox using *Extras -> Choose application-specific extension packages...* . Restart SciXMiner and you should see a new menu entry called *LiveCellMiner*.
+<details>
+<summary>LiveCellMiner installation and setup</summary>
+After having installed the above-mentioned requirements, download the *LiveCellMiner* toolbox from this repository and copy the contents of the `Source` folder into a new folder called `livecellminer` that is to be created in the *application_specials* folder of SciXMiner. The `Source` files should afterwards be contained in a folder `/path/to/scixminer/application_specials/livecellminer/`.
 
-To be able to use the external tools XPIWIT, Cellpose and Ultrack from within the toolbox (required to import new projects), SciXMiner has to be provided with the paths to the third party software that should be used for processing. The paths can be set using the menu entry *LiveCellMiner -> Import -> Set External Dependencies*. In particular, these are the path to the executable of *XPIWIT* (e.g., *D:/XPIWIT/Bin/*), the path to the Cellpose environment (e.g, *C:/Environments/cellpose/python.exe*). Make sure to install a pytorch version that supports GPU processing as described in the [official cellpose repository](https://github.com/MouseLand/cellpose), if you have a CUDA-capable GPU installed as this can tremendously decrease processing times.
+Next, open up MATLAB and start SciXMiner using the command `scixminer` from the command prompt. To enable the LiveCellMiner toolbox use *Extras -> Choose application-specific extension packages...* from the SciXMiner menu. Restart SciXMiner and you should see a new menu entry called *LiveCellMiner*.
 
+To be able to use the external tools XPIWIT and Ultrack from within the toolbox (required to import new projects), SciXMiner has to be provided with the paths to the third party software that should be used for processing. The paths can be set using the menu entry *LiveCellMiner -> Import -> Set External Dependencies*. In particular, these are the path to the executable of *XPIWIT* (e.g., *D:/XPIWIT/Bin/*), the path to the Ultrack environment (e.g, ´C:/Environments/ultrack/python.exe´ on Windows systems or ´/your/path/to/Environments/ultrack/python´).
+</details>
 
 
 
