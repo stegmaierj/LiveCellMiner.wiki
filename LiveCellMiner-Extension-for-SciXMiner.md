@@ -22,19 +22,16 @@ The *LiveCellMiner* toolbox is an extension of the MATLAB toolbox SciXMiner [1] 
 
 <details>
 <summary>XPIWIT installation</summary>
-For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. Remember where you save XPIWIT, as you later on need to point LiveCellMiner to this directory to make sure it can access the XPIWIT files. On Unix systems, make sure that the executables `XPIWIT` and `XPIWIT.sh` have execution permissions.
+For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. Remember where you save XPIWIT, as you later on need to point LiveCellMiner to this directory to make sure it can access the XPIWIT files. On Unix systems, make sure that the executables *XPIWIT* and *XPIWIT.sh* have execution permissions.
 </details>
 
 <details>
 <summary>Cellpose installation</summary>
-
 To use Cellpose in LiveCellMiner, we make use of the MATLAB implementation provided by the authors. The functionality requires a MATLAB version R2023b or higher, the Medical Imaging Toolbox and the Cellpose Add-On to be installed as described [here](https://www.mathworks.com/help/medical-imaging/cellpose-support.html?s_tid=CRUX_lftnav).
-
 </details>
 
 <details>
 <summary>Ultrack installation</summary>
-
 To install an environment for Ultrack (Bragantini et al., 2024, https://github.com/royerlab/ultrack), we recommend installing Miniconda. Extensive installation instructions are provided in the respective readme files of the original repositories. Here, we provide a short summary of the commands we used to setup the minimal working installation.
 
 ```
