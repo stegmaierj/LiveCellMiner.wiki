@@ -27,7 +27,7 @@ For installing XPIWIT, you can simply download the precompiled binaries for your
 To use Cellpose in LiveCellMiner, we make use of the MATLAB implementation provided by the authors. The functionality requires a MATLAB version R2023b or higher, the Medical Imaging Toolbox and the Cellpose Add-On to be installed as described [here](https://www.mathworks.com/help/medical-imaging/cellpose-support.html?s_tid=CRUX_lftnav).
 
 ## Ultrack installation
-To install an environment for [Ultrack](https://github.com/royerlab/ultrack) (Bragantini et al., 2024), we recommend installing Miniconda. Extensive installation instructions are provided in the respective readme files of the original repositories. Here, we provide a short summary of the commands we used to setup the minimal working installation.
+To install an environment for [Ultrack](https://github.com/royerlab/ultrack) (Bragantini et al., 2024), we recommend installing [Anaconda or Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/main). Extensive installation instructions are provided in the respective readme files of the original repositories. Here, we provide a short summary of the commands we used to setup the minimal working installation.
 
 ```
 conda create -n ultrack python=3.11 higra gurobi pytorch pyqt -c pytorch -c gurobi -c conda-forge
