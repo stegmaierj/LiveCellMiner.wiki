@@ -18,14 +18,17 @@ If you find this work useful, please make sure to cite the following [paper](htt
 
 # Prerequisites
 
-The *LiveCellMiner* toolbox is an extension of the MATLAB toolbox SciXMiner [1] and assumes SciXMiner is properly installed on your system (see [1] for installation instructions). Moreover, *LiveCellMiner* uses the third party tools XPIWIT [2] and Ultrack [3] that also have to be installed prior to using the software. For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. 
+The *LiveCellMiner* toolbox is an extension of the MATLAB toolbox SciXMiner [1] and assumes SciXMiner is properly installed on your system (see [1] for installation instructions). Moreover, *LiveCellMiner* uses the third party tools XPIWIT [2], Cellpose [3] and Ultrack [7] that also have to be installed prior to using the software. 
 
-
-
-To install an environment for Ultrack (Bragantini et al., 2024, https://github.com/royerlab/ultrack), we recommend installing Miniconda. Extensive installation instructions are provided in the respective readme files of the original repositories. Here, we provide a short summary of the commands we used to setup the minimal working installation.
+<details>
+<summary>XPIWIT installation</summary>
+For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. 
+</details
 
 <details>
 <summary>Ultrack installation commands</summary>
+
+To install an environment for Ultrack (Bragantini et al., 2024, https://github.com/royerlab/ultrack), we recommend installing Miniconda. Extensive installation instructions are provided in the respective readme files of the original repositories. Here, we provide a short summary of the commands we used to setup the minimal working installation.
 
 ```
 conda create -n ultrack python=3.11 higra gurobi pytorch pyqt -c pytorch -c gurobi -c conda-forge
