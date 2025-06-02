@@ -27,7 +27,7 @@ For installing XPIWIT, you can simply download the precompiled binaries for your
 To use Cellpose in LiveCellMiner, we make use of the MATLAB implementation provided by the authors. The functionality requires a MATLAB version R2023b or higher, the Medical Imaging Toolbox and the Cellpose Add-On to be installed as described [here](https://www.mathworks.com/help/medical-imaging/cellpose-support.html?s_tid=CRUX_lftnav).
 
 ## Ultrack installation
-To install an environment for [Ultrack](https://github.com/royerlab/ultrack) (Bragantini et al., 2024), we recommend installing [Anaconda or Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/main). Extensive installation instructions are provided in the respective readme files of the original repositories. Here, we provide a short summary of the commands we used to setup the minimal working installation.
+To install an environment for [Ultrack](https://github.com/royerlab/ultrack) (Bragantini et al., 2024), we recommend installing [Anaconda or Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/main). Extensive installation instructions are provided in the respective readme files of the original repositories. After having installed either Anaconda or Miniconda (used to setup virtual environments for python), open a Terminal window or the Anaconda prompt and create a new repository for ultrack with the following commands to setup the minimal working installation:
 
 ```
 conda create -n ultrack python=3.11 higra gurobi pytorch pyqt -c pytorch -c gurobi -c conda-forge
@@ -37,7 +37,7 @@ conda activate ultrack
 pip install ultrack
 ```
 
-Also make sure to install gurobi ILP solver as explained in the original [repository](https://github.com/royerlab/ultrack#install-gurobi-using-conda).
+Also make sure to install gurobi ILP solver as explained in the original [repository](https://github.com/royerlab/ultrack#install-gurobi-using-conda). Remember the location you install the ultrack environment to (e.g., `/path/to/miniconda/envs/ultrack`), as this will required later to point _LiveCellMiner_ to it.
 
 ## LiveCellMiner installation and setup
 After having installed the above-mentioned requirements, download the _LiveCellMiner_ toolbox from this repository and copy the contents of the `Source` folder into a new folder called `livecellminer` that is to be created in the `application_specials` folder of SciXMiner. The `Source` files should afterwards be contained in a folder `/path/to/scixminer/application_specials/livecellminer/`.
