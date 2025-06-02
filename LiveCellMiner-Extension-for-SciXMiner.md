@@ -23,7 +23,7 @@ The *LiveCellMiner* toolbox is an extension of the MATLAB toolbox SciXMiner [1] 
 <details>
 <summary>XPIWIT installation</summary>
 For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. 
-</details
+</details>
 
 <details>
 <summary>Ultrack installation commands</summary>
