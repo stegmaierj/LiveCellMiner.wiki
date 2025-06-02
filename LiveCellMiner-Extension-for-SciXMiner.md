@@ -50,7 +50,7 @@ Also make sure to install gurobi ILP solver as explained in the original [reposi
 
 <details>
 <summary>LiveCellMiner installation and setup</summary>
-After having installed the above-mentioned requirements, download the *LiveCellMiner* toolbox from this repository and copy the contents of the `Source` folder into a new folder called `livecellminer` that is to be created in the *application_specials* folder of SciXMiner. The `Source` files should afterwards be contained in a folder `/path/to/scixminer/application_specials/livecellminer/`.
+After having installed the above-mentioned requirements, download the *LiveCellMiner* toolbox from this repository and copy the contents of the `Source` folder into a new folder called `livecellminer` that is to be created in the `application_specials` folder of SciXMiner. The `Source` files should afterwards be contained in a folder `/path/to/scixminer/application_specials/livecellminer/`.
 
 Next, open up MATLAB and start SciXMiner using the command `scixminer` from the command prompt. To enable the LiveCellMiner toolbox use `Extras -> Choose application-specific extension packages...` from the SciXMiner menu. Restart SciXMiner and you should see a new menu entry called *LiveCellMiner*.
 
