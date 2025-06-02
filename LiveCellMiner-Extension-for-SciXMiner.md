@@ -28,7 +28,7 @@ For installing XPIWIT, you can simply download the precompiled binaries for your
 <details>
 <summary>Cellpose installation</summary>
 
-
+To use Cellpose in LiveCellMiner, we make use of the MATLAB implementation provided by the authors. The functionality requires a MATLAB version R2023b or higher, the Medical Imaging Toolbox and the Cellpose Add-On to be installed as described [here](https://www.mathworks.com/help/medical-imaging/cellpose-support.html?s_tid=CRUX_lftnav).
 
 </details>
 
