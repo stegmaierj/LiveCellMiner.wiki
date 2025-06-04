@@ -83,6 +83,8 @@ The example data set also contains the raw image snippets and their segmentation
 
 ![alt text](https://github.com/stegmaierj/LiveCellMiner/blob/master/Documentation/Screenshots/ProjectImport.png "Project Import GUI used to setup all import and processing parameters for new projects.")
 
+<details>
+<summary>Deprecated Import Settings of Previous Versions of LiveCellMiner</summary>
 The first required step is to extract the cell trajectories of single mitotic cells from the raw images. There are three steps involved in this process: 
 1. detecting potential cell centroids in all frames separately [2], 
 2. optionally run a CNN-based segmentation using Cellpose [3] on all frames individually for improved segmentation results, 
@@ -99,7 +101,7 @@ The import of a single folder as well as a batch job that processes all subfolde
 - There are two tracking methods available in the import dialog. Option "0" uses a nearest-neighbor based linking based on centroid positions. Option "1" is based on the spatio-temporal overlap of the cell segmentations and requires that the temporal resolution is high enough to guarantee spatial overlaps of neighboring frames.
 - The pre-segmentation based on the external tool Cellpose, the writing of separate image snippets and potential image file selection filters can be enabled/disabled in the settings dialog that opens upon calling the script `callback_livecellminer_batch_processing.m`.
 - If the detection and tracking was performed with XPIWIT in the first place and if segmentation quality is limited, you can re-run the segmentation only on the extracted image patches again using a more complex algorithm. Available options are a watershed-based classical method and a Cellpose-based deep learning approach using pre-trained segmentation models. To trigger the re-segmentation, simply call `LiveCellMiner -> Import -> Convert Image Snippets to HDF5` from the main menu and select, which segmentation you want to pursue. Note that due to the changed segmentation, it will also change the features contained in the project. Thus calling this function duplicates the project file (`*.prjz`) and saves a new one next to the old one called `*_RecomputedSegmentation.prjz`. The Cellpose MATLAB implementation requires a MATLAB version R2023b or higher, the Medical Imaging Toolbox and the Cellpose Add-On to be installed as described [here](https://www.mathworks.com/help/medical-imaging/cellpose-support.html?s_tid=CRUX_lftnav).
-
+</details>
 
 # Fusion of Projects
 Projects are at first created for each experiment and position individually. To be able to analyze the data in a single project, e.g., to compare different positions, microscopes or experiments, the individual projects need to be fused. The fusion can initiated with the command *LiveCellMiner -> Import -> Fuse Experiments*. Again, you have the option to select at which level you want to perform the fusion (microscope, experiment, position). The fused project will be located in the root folder you selected and is indicated by the suffix `*_FusedProjects.prjz`.
