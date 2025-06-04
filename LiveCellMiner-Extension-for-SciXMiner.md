@@ -81,6 +81,8 @@ The example data set also contains the raw image snippets and their segmentation
 
 # Importing New Projects
 
+![alt text](https://github.com/stegmaierj/LiveCellMiner/blob/master/Documentation/Screenshots/ProjectImport.png "Project Import GUI used to setup all import and processing parameters for new projects.")
+
 The first required step is to extract the cell trajectories of single mitotic cells from the raw images. There are three steps involved in this process: 
 1. detecting potential cell centroids in all frames separately [2], 
 2. optionally run a CNN-based segmentation using Cellpose [3] on all frames individually for improved segmentation results, 
