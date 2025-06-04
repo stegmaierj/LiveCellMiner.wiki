@@ -37,8 +37,9 @@ conda activate ultrack
 pip install ultrack
 ```
 
-Also make sure to install gurobi ILP solver as explained in the original [repository](https://github.com/royerlab/ultrack#install-gurobi-using-conda). Remember the location you install the ultrack environment to (e.g., `/path/to/miniconda/envs/ultrack`), as this will required later to point _LiveCellMiner_ to it. 
+Remember the location you install the ultrack environment to (e.g., `/path/to/miniconda/envs/ultrack`), as this will required later to point _LiveCellMiner_ to it.
 
+Moreover, make sure to install the Gurobi ILP solver as explained in the original [repository](https://github.com/royerlab/ultrack#install-gurobi-using-conda) or based on our step-by-step instructions below. 
 <details>
 <summary>Instructions on the Gurobi installation</summary>
 Here are the steps that worked for us and could serve as a initial idea how to get it running:
