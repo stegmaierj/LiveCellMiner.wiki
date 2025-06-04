@@ -20,13 +20,13 @@ If you find this work useful, please make sure to cite the following [paper](htt
 
 The _LiveCellMiner_ toolbox is an extension of the MATLAB toolbox SciXMiner [1] and assumes SciXMiner is properly installed on your system (see [1] for installation instructions or simply use the installers provided on the [SciXMiner Repository](https://sourceforge.net/projects/scixminer/)). Moreover, _LiveCellMiner_ uses the third party tools XPIWIT [2], Cellpose [3] and Ultrack [7] that also have to be installed prior to using the software.
 
-## XPIWIT installation
+## XPIWIT Installation
 For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. Remember where you save XPIWIT, as you later on need to point LiveCellMiner to this directory to make sure it can access the XPIWIT files. On Unix systems, make sure that the executables `XPIWIT` and `XPIWIT.sh` have execution permissions.
 
-## Cellpose installation
+## Cellpose Installation
 To use Cellpose in LiveCellMiner, we make use of the MATLAB implementation provided by the authors. The functionality requires a MATLAB version R2023b or higher, the Medical Imaging Toolbox and the Cellpose Add-On to be installed as described [here](https://www.mathworks.com/help/medical-imaging/cellpose-support.html?s_tid=CRUX_lftnav).
 
-## Ultrack installation
+## Ultrack Installation
 To install an environment for [Ultrack](https://github.com/royerlab/ultrack) (Bragantini et al., 2024), we recommend installing [Anaconda or Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/main). Extensive installation instructions are provided in the respective readme files of the original repositories. After having installed either Anaconda or Miniconda (used to setup virtual environments for python), open a Terminal window or the Anaconda prompt and create a new repository for ultrack with the following commands to setup the minimal working installation:
 
 ```
@@ -53,7 +53,7 @@ Here are the steps that worked for us and could serve as a initial idea how to g
 - Check if Gurobi was successfully installed by activating the environment in the Anaconda prompt (`conda activate ultrack`) and then calling `ultrack check_gurobi`. If this command prints a valid license association, you're good to go for the next steps.
 </details>
 
-## LiveCellMiner installation and setup
+## LiveCellMiner Installation and Setup
 After having installed the above-mentioned requirements, download the _LiveCellMiner_ toolbox from this repository and copy the contents of the `Source` folder into a new folder called `livecellminer` that is to be created in the `application_specials` folder of SciXMiner. The `Source` files should afterwards be contained in a folder `/path/to/scixminer/application_specials/livecellminer/`.
 
 Next, open up MATLAB and start SciXMiner using the command `scixminer` from the command prompt. To enable the LiveCellMiner toolbox use `Extras -> Choose application-specific extension packages...` from the SciXMiner menu. Restart SciXMiner and you should see a new menu entry called _LiveCellMiner_.
