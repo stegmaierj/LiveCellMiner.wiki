@@ -37,7 +37,11 @@ conda activate ultrack
 pip install ultrack
 ```
 
-Also make sure to install gurobi ILP solver as explained in the original [repository](https://github.com/royerlab/ultrack#install-gurobi-using-conda). Remember the location you install the ultrack environment to (e.g., `/path/to/miniconda/envs/ultrack`), as this will required later to point _LiveCellMiner_ to it. Here are the steps that worked for us and could serve as a initial idea how to get it running:
+Also make sure to install gurobi ILP solver as explained in the original [repository](https://github.com/royerlab/ultrack#install-gurobi-using-conda). Remember the location you install the ultrack environment to (e.g., `/path/to/miniconda/envs/ultrack`), as this will required later to point _LiveCellMiner_ to it. 
+
+<details>
+<summary>Instructions on the Gurobi installation</summary>
+Here are the steps that worked for us and could serve as a initial idea how to get it running:
 
 - Register at [Gurobi](https://www.gurobi.com) to get access to a free license for academic purposes.
 - Request license (“Named-User Academic”).
@@ -46,6 +50,7 @@ Also make sure to install gurobi ILP solver as explained in the original [reposi
 - Save the gurobi.lic file to the destination of your choice.
 - In order to make the ultrack python environment find the valid license file, it needs to be placed in a default search location like your home directory (e.g. C:\Users\myusername\gurobi.lic (Windows) or /Users/myusername/gurobi.lic (macOS)).
 - Check if Gurobi was successfully installed by activating the environment in the Anaconda prompt (`conda activate ultrack`) and then calling `ultrack check_gurobi`. If this command prints a valid license association, you're good to go for the next steps.
+</details>
 
 ## LiveCellMiner installation and setup
 After having installed the above-mentioned requirements, download the _LiveCellMiner_ toolbox from this repository and copy the contents of the `Source` folder into a new folder called `livecellminer` that is to be created in the `application_specials` folder of SciXMiner. The `Source` files should afterwards be contained in a folder `/path/to/scixminer/application_specials/livecellminer/`.
