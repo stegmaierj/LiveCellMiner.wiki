@@ -67,7 +67,7 @@ After having installed the above-mentioned requirements, download the _LiveCellM
 
 Next, open up MATLAB and start SciXMiner using the command `scixminer` from the command prompt. To enable the LiveCellMiner toolbox use `Extras -> Choose application-specific extension packages...` from the SciXMiner menu. Restart SciXMiner and you should see a new menu entry called _LiveCellMiner_.
 
-To be able to use the external tools XPIWIT and Ultrack from within the toolbox (required to import new projects), SciXMiner has to be provided with the paths to the third party software that should be used for processing. The paths can be set using the menu entry `LiveCellMiner -> Import -> Set External Dependencies`. In particular, these are the path to the executable of _XPIWIT_ (e.g., `D:/XPIWIT/Bin/`), the path to the Ultrack environment (e.g, `C:/Environments/ultrack/python.exe` on Windows systems or `/your/path/to/Environments/ultrack/python`).
+To be able to use the external tools XPIWIT and Ultrack from within the toolbox (required to import new projects), SciXMiner has to be provided with the paths to the third party software that should be used for processing. The paths can be set using the menu entry `LiveCellMiner -> Import -> Set External Dependencies`. In particular, these are the path to the executable of _XPIWIT_ (e.g., `D:/XPIWIT/Bin/XPIWIT.exe` (Windows) or `/your/path/to/XPIWIT/Bin/XPIWIT.sh` (Unix)), the path to the Ultrack environment (e.g, `C:/Environments/ultrack/python.exe` on Windows systems or `/your/path/to/Environments/ultrack/python`).
 
 
 
