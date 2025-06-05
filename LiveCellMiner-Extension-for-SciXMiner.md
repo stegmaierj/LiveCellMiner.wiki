@@ -349,9 +349,13 @@ LiveCellMiner allows exporting of CSV tables, image galleries and automaically c
 
 - *Export -> Auto-Generate Report*: Creates an experiment report as a website that can be viewed in a browser. Feature images are precomputed for faster analysis.
 
-- *Export -> Export Gallery for Selected Cells*: Creates a high-resolution gallery of all selected cells using the current alignment information. Note that this image can get quite large if a large number of cells is selected!
+- *Export -> Export Individual Gallery for Selected Cells*: Allows for different selection options and writes separate images for each of the selected cells. Options include export as 3D stack with time being the third dimension or 2D gallery with frames stacked horizontally. Moreover, both mask and raw images can be exported.
+
+- *Export -> Export Aligned Gallery for Selected Cells*: Creates a high-resolution gallery of all selected cells using the current alignment information. Note that this image can get quite large if a large number of cells is selected!
 
 - *Export -> Export Selected Cells as CSV*: Exports features of the selected cells to CSV-based spreadsheet files that can be further processed with external tools like Excel.
+
+- *Export -> Export Selected Cells as Raw Image, Mask and CSV*: Exports separate images for each of the selected cells to be used for further processing.
 
 # Statistical Analysis
 *LiveCellMiner* allows to apply several statistical tests to selected single features and time series. Note that there is no checking performed if a statistical test is reasonable to be applied for the selected set of features, *i.e.*, familarize yourself with the methodology and make sure to select the appropriate statistical test for your application.
