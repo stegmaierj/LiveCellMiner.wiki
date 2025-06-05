@@ -18,7 +18,16 @@ If you find this work useful, please make sure to cite the following [paper](htt
 
 # Prerequisites
 
-The _LiveCellMiner_ toolbox is an extension of the MATLAB toolbox SciXMiner [1] and assumes SciXMiner is properly installed on your system (see [1] for installation instructions or simply use the installers provided on the [SciXMiner Repository](https://sourceforge.net/projects/scixminer/)). Moreover, _LiveCellMiner_ uses the third party tools XPIWIT [2], Cellpose [3] and Ultrack [7] that also have to be installed prior to using the software.
+The _LiveCellMiner_ toolbox is an extension of the MATLAB toolbox SciXMiner [1] and requires several additional tools to function properly. The following list provides and overview of the required third party tools and may serve as a checkbox for the individual installation steps. Details on each step are provided in the next paragraphs.
+
+1. SciXMiner (General purpose MATLAB-based GUI for data mining) and LiveCellMiner toolbox (extension to SciXMiner containing all functionality of our proposed tool).
+2. XPIWIT (ITK-based image processing tool that is used for detection and segmentation of nuclei).
+3. Cellpose MATLAB add-on (pretrained CNN model for nucleus segmentation).
+4. Ultrack (Python-based tracking tool installed as a virtual environment in Anaconda / Miniconda).
+
+
+## SciXMiner Installation
+The first step is to ensure that SciXMiner is properly installed on your system (see [1] for installation instructions or simply use the installers provided on the [SciXMiner Repository](https://sourceforge.net/projects/scixminer/)). Moreover, _LiveCellMiner_ uses the third party tools XPIWIT [2], Cellpose [3] and Ultrack [7] that also have to be installed prior to using the software.
 
 ## XPIWIT Installation
 For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. Remember where you save XPIWIT, as you later on need to point LiveCellMiner to this directory to make sure it can access the XPIWIT files. On Unix systems, make sure that the executables `XPIWIT` and `XPIWIT.sh` have execution permissions.
@@ -81,7 +90,7 @@ The example data set also contains the raw image snippets and their segmentation
 
 # Importing New Projects
 
-The first required step is to extract the cell trajectories of single mitotic cells from the raw images. The input folders and processing parameters can be setup with a dedicated GUI. Open up the GUI `LCMProjectImporter` from the `Apps` tab in the MATLAB main application window or type `LCMProjectImporter` in the command window. The popup that opens should look similar to the following one:
+The first required step is to extract the cell trajectories of single mitotic cells from the raw images. The input folders and processing parameters can be setup with a dedicated GUI. Open up the GUI from the _LiveCellMiner_ menu via `LiveCellMiner -> Import -> Import New Experiment``LCMProjectImporter`. The popup that opens should look similar to the following one:
 
 ![alt text](https://github.com/stegmaierj/LiveCellMiner/blob/master/Documentation/Screenshots/ProjectImport.png "Project Import GUI used to setup all import and processing parameters for new projects.")
 
@@ -97,14 +106,14 @@ The typical steps for importing new data are the following:
 
 5. Optionally change other processing parameters for segmentation and tracking. If you want to reprocess some parts of the data, select which reprocessing option you want to choose.
 
-5. Once all parameters are set as desired, continue by saving the project import configuration using the button `Save Project Settings`. This will produce a `*.mat` file containing all input folders, parameter settings and meta information.
+6. Once all parameters are set as desired, continue by saving the project import configuration using the button `Save Project Settings`. This will produce a `*.mat` file containing all input folders, parameter settings and meta information.
 
-6. Start the actual import by calling `LiveCellMiner -> Import -> Import New Experiment` and select the `*.mat` file you just created in the previous step. Now the image data should be automatically imported using the selected parameters.
+7. Start the actual processing by pressing the `Start Processing` button. Now the image data should be automatically imported using the selected parameters.
 
 The subsequent automatic steps involve the following operations: 
-1. detecting potential cell centroids and creating a preliminary segmentation in all frames separately [2], 
-2. (optionally) run a CNN-based segmentation using Cellpose [3] on all frames individually for improved segmentation results, 
-3. perform tracking of the detected nuclei and identify cell trajectories that match the required length of the analysis time window (default: 30 frames before and 60 frames after the detected cell division). 
+1. Detecting potential cell centroids and creating a preliminary segmentation in all frames separately [2], 
+2. (Optionally) run a CNN-based segmentation using Cellpose [3] on all frames individually for improved segmentation results, 
+3. Perform tracking of the detected nuclei and identify cell trajectories that match the required length of the analysis time window (default: 30 frames before and 60 frames after the detected cell division). 
 
 For each tracked cell in each frame, a small patch (default: 96x96 px) is extracted from the raw images and segmented using the TWANG segmentation algorithm or using the precomputed segmentation obtained with Cellpose [3]. The segmentation and the raw image snippet are then used to extract classical features (area, centroid, major/minor axes, orientation, circularity, mean intensity, intensity std. dev., std. dev. of the gradient magnitude) and a set of Haralick features [4] obtained from the grayscale covariance matrix with a discretization of the image to 64 intensity levels and by omitting all transitions from the background label to any other label (to focus only on texture features within each nucleus). Moreover, we extract CNN-based features for each image snippet using the features of the last fully-connected layer of a GoogLeNet [5] that was pretrained on the ImageNet database, yielding a 1000-dimensional feature vector for each cell in each frame. 
 The tracked cells and associated classical features are stored in a SciXMiner project file (`*.prjz`) that can be opened with the SciXMiner MATLAB toolbox. The raw image snippets, segmentation and CNN features are saved in a HDF5 file for easier access (`*_ImageData.h5`).
@@ -114,6 +123,7 @@ The tracked cells and associated classical features are stored in a SciXMiner pr
 - Depending on the number of images per position, the processing can take a while and usually requires about 1-2 hours for one position depending on the hardware available.
 - There are three tracking methods available in the import dialog. The first option uses `ultrack` by ... et al. and represents the latest algorithm. Moreover, we provide classical tracking methods like a nearest-neighbor based linking of centroid positions and a segmentation-based tracking that uses the spatio-temporal overlap of the cell segmentations. The latter algorithm requires that the temporal resolution is high enough to guarantee spatial overlaps of neighboring frames.
 - The pre-segmentation based on the external tool Cellpose can be enabled/disabled in the import settings dialog. A fast alternative to running Cellpose on the original images is to first run the software with the default segmentation based on XPIWIT and apply the refined segmentation only after the tracking by calling `LiveCellMiner -> Import -> Resegment Image Snippets`. Available options for the resegmentation are a watershed-based classical method and a Cellpose-based deep learning approach using pre-trained segmentation models. Note that due to the changed segmentation, it will also change the features contained in the project. Thus calling this function duplicates the project file (`*.prjz`) and saves a new one next to the old one called `*_RecomputedSegmentation.prjz`. The Cellpose MATLAB implementation requires a MATLAB version R2023b or higher, the Medical Imaging Toolbox and the Cellpose Add-On to be installed as described [here](https://www.mathworks.com/help/medical-imaging/cellpose-support.html?s_tid=CRUX_lftnav).
+- The MATLAB GUI may loose focus or windows could be hidden behind the main window. In that case, just use the task bar or any other window manager of your operating system to get back to the GUI window.
 
 <details>
 <summary>Deprecated Import Settings of Previous Versions of LiveCellMiner</summary>
