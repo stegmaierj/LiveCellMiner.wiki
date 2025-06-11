@@ -50,7 +50,7 @@ Remember the location you install the ultrack environment to (e.g., `/path/to/mi
 
 Hint: We occasionally observed problems when installing on Windows ("Intel MKL FATAL ERROR: Cannot load mkl_intel_thread.dll."). A working environment for Windows 11 is uploaded to the repository named `ultrack_environment.yml`, which can be used to directly install all above-mentioned dependencies via `conda env create -f ultrack_environment.yml`.
 
-Moreover, make sure to install the Gurobi ILP solver as explained in the original [repository](https://github.com/royerlab/ultrack#install-gurobi-using-conda) or based on our step-by-step instructions below. 
+Moreover, make sure to install the Gurobi ILP solver as explained in the original [repository](https://github.com/royerlab/ultrack#install-gurobi-using-conda) or based on our step-by-step instructions below. If Gurobi DLLs are not found automatically on Windows-based systems, try installing Gurobi from https://www.gurobi.com/downloads/gurobi-software/, which should contain all required DLLs.
 <details>
 <summary>Instructions on the Gurobi installation</summary>
 Here are the steps that worked for us and could serve as a initial idea how to get it running:
