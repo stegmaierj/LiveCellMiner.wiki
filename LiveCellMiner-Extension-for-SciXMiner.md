@@ -37,6 +37,8 @@ To use Cellpose in LiveCellMiner, we make use of the MATLAB implementation provi
 
 We occasionally experienced problems with executing this release on MATLAB R2023b and also offer an interface to the python implementation of Cellpose. If you want to use the python installation of Cellpose, please setup a new environment for this using the commands listed below.
 
+<details>
+<summary>Instructions on the python-based Cellpose installation (Optional)</summary>
 ```
 conda create --name cellpose python=3.10
 
@@ -52,6 +54,7 @@ pip uninstall torch
 
 pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cu126
 ```
+</details>
 
 ## Ultrack Installation
 To install an environment for [Ultrack](https://github.com/royerlab/ultrack) (Bragantini et al., 2024), we recommend installing [Anaconda or Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/main). Extensive installation instructions are provided in the respective readme files of the original repositories. After having installed either Anaconda or Miniconda (used to setup virtual environments for python), open a Terminal window or the Anaconda prompt and create a new repository for ultrack with the following commands to setup the minimal working installation:
