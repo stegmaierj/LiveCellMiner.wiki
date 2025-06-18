@@ -39,6 +39,7 @@ We occasionally experienced problems with executing this release on MATLAB R2023
 
 <details>
 <summary>Instructions on the python-based Cellpose installation (Optional)</summary>
+
 ```
 conda create --name cellpose python=3.10
 
