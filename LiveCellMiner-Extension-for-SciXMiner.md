@@ -33,7 +33,25 @@ The first step is to ensure that SciXMiner is properly installed on your system 
 For installing XPIWIT, you can simply download the precompiled binaries for your operating system from our [bitbucket repository](https://bitbucket.org/jstegmaier/xpiwit/downloads/) and extract the archive to a destination of your choice. Remember where you save XPIWIT, as you later on need to point LiveCellMiner to this directory to make sure it can access the XPIWIT files. On Unix systems, make sure that the executables `XPIWIT` and `XPIWIT.sh` have execution permissions.
 
 ## Cellpose Installation
-To use Cellpose in LiveCellMiner, we make use of the MATLAB implementation provided by the authors. The functionality requires a MATLAB version R2023b or higher, the Medical Imaging Toolbox and the Cellpose Add-On to be installed as described [here](https://www.mathworks.com/help/medical-imaging/cellpose-support.html?s_tid=CRUX_lftnav).
+To use Cellpose in LiveCellMiner, we make use of the MATLAB implementation provided by the authors. The functionality requires a MATLAB version R2023b or higher, the Medical Imaging Toolbox and the Cellpose Add-On to be installed as described [here](https://www.mathworks.com/help/medical-imaging/cellpose-support.html?s_tid=CRUX_lftnav). 
+
+We occasionally experienced problems with executing this release on MATLAB R2023b and also offer an interface to the python implementation of Cellpose. If you want to use the python installation of Cellpose, please setup a new environment for this using the commands listed below.
+
+```
+conda create --name cellpose python=3.10
+
+conda activate cellpose
+
+pip install cellpose[gui]==3.1.1.2
+```
+
+To additionally install the GPU support, additionally execute the following commands (make sure to select the CUDA version that fits your installed driver or update the drivers accordingly):
+
+```
+pip uninstall torch
+
+pip3 install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+```
 
 ## Ultrack Installation
 To install an environment for [Ultrack](https://github.com/royerlab/ultrack) (Bragantini et al., 2024), we recommend installing [Anaconda or Miniconda](https://www.anaconda.com/docs/getting-started/miniconda/main). Extensive installation instructions are provided in the respective readme files of the original repositories. After having installed either Anaconda or Miniconda (used to setup virtual environments for python), open a Terminal window or the Anaconda prompt and create a new repository for ultrack with the following commands to setup the minimal working installation:
